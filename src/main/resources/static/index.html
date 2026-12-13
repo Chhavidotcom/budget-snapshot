@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Snapshot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page-shell">
+    <header class="hero">
+        <p class="eyebrow">Personal finance demo</p>
+        <h1>Budget Snapshot</h1>
+        <p>Track sample income and expenses with exact Java currency totals.</p>
+    </header>
+
+    <section class="summary-grid" aria-label="Financial summary">
+        <article class="summary-card income-card">
+            <span>Income</span>
+            <strong id="income-total">$0.00</strong>
+        </article>
+        <article class="summary-card expense-card">
+            <span>Expenses</span>
+            <strong id="expense-total">$0.00</strong>
+        </article>
+        <article class="summary-card balance-card">
+            <span>Balance</span>
+            <strong id="balance-total">$0.00</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">New entry</p>
+                <h2>Add a transaction</h2>
+            </div>
+            <span class="local-note">Sample data only</span>
+        </div>
+
+        <form id="transaction-form" class="transaction-form">
+            <label>
+                Description
+                <input id="description" type="text" placeholder="Weekly groceries" required>
+            </label>
+            <label>
+                Category
+                <select id="category" required>
+                    <option value="Salary">Salary</option>
+                    <option value="Food">Food</option>
+                    <option value="Housing">Housing</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+            <label>
+                Type
+                <select id="type" required>
+                    <option value="EXPENSE">Expense</option>
+                    <option value="INCOME">Income</option>
+                </select>
+            </label>
+            <label>
+                Amount
+                <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+            </label>
+            <button type="submit">Add transaction</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Activity</p>
+                <h2>Transaction history</h2>
+            </div>
+            <label class="filter-field">
+                Filter by category
+                <select id="category-filter">
+                    <option value="ALL">All categories</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Food">Food</option>
+                    <option value="Housing">Housing</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+        </div>
+
+        <p id="empty-state" class="empty-state">No transactions match this filter.</p>
+        <ul id="transaction-list" class="transaction-list" aria-live="polite"></ul>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
